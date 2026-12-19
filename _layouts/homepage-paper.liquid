@@ -1,0 +1,29 @@
+---
+---
+<div class="about-meta about-paper-meta">
+  {% include research-area.liquid area=entry.area %}
+  <span>{{ entry.abbr }} {{ entry.year }}</span>
+</div>
+<div class="about-entry-body">
+  <h3>{{ entry.title }}</h3>
+  <p class="about-authors">
+    {%- for author in entry.author_array -%}
+      {%- unless forloop.first %}, {% endunless -%}
+      {%- if site.scholar.last_name contains author.last and site.scholar.first_name contains author.first -%}
+        <strong>{{ author.first }} {{ author.last }}</strong>
+      {%- else -%}
+        {{ author.first }} {{ author.last }}
+      {%- endif -%}
+    {%- endfor -%}
+  </p>
+  {% if entry.focus %}<p>{{ entry.focus }}</p>{% endif %}
+</div>
+<div class="about-paper-links">
+  {% assign paper_url = entry.url | default: entry.pdf %}
+  {% if paper_url %}
+    <a href="{{ paper_url | escape }}" aria-label="Paper: {{ entry.title | escape }}">Paper</a>
+  {% endif %}
+  {% if entry.code %}
+    <a href="{{ entry.code | escape }}" aria-label="Code for {{ entry.title | escape }}">Code</a>
+  {% endif %}
+</div>

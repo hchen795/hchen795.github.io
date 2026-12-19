@@ -1,4 +1,38 @@
 $(document).ready(function () {
+  const sections = Array.from(document.querySelectorAll("#navbarNav [data-section]"))
+    .map((link) => ({ link, target: document.getElementById(link.dataset.section) }))
+    .filter(({ target }) => target);
+
+  if (sections.length) {
+    const updateSection = () => {
+      const atBottom = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      let current = sections[0];
+      for (const section of sections) {
+        if (atBottom || section.target.getBoundingClientRect().top <= 100) current = section;
+      }
+      if (current.link.hasAttribute("aria-current")) return;
+      for (const { link } of sections) {
+        link.closest("li").classList.toggle("active", link === current.link);
+        if (link === current.link) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      }
+    };
+
+    $("#navbarNav [data-section]").on("click", () => {
+      const menu = $("#navbarNav");
+      const closeMenu = () => menu.collapse("hide");
+      if (menu.hasClass("collapsing") && $(".navbar-toggler").attr("aria-expanded") === "true") {
+        menu.one("shown.bs.collapse", closeMenu);
+      } else if (menu.hasClass("show")) {
+        closeMenu();
+      }
+    });
+    window.addEventListener("scroll", updateSection, { passive: true });
+    window.addEventListener("resize", updateSection);
+    window.addEventListener("pageshow", updateSection);
+    updateSection();
+  }
+
   // add toggle functionality to abstract, award and bibtex buttons
   $("a.abstract").click(function () {
     $(this).parent().parent().find(".abstract.hidden").toggleClass("open");

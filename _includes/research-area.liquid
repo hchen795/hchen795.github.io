@@ -1,0 +1,3 @@
+{% if include.area %}
+  <span class="research-area research-area--{{ include.area | slugify }}">{{ include.area | escape }}</span>
+{% endif %}

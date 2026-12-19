@@ -14,7 +14,7 @@
               {{- site.middle_name -}}
             {% endif %}
             {% if site.last_name %}
-              {{- site.last_name -}}
+              {{ site.last_name }}
             {% endif %}
           {% else %}
             {{- site.title -}}
@@ -42,19 +42,19 @@
 
       <div class="collapse navbar-collapse text-right" id="navbarNav">
         <ul class="navbar-nav ml-auto flex-nowrap">
-          {% for page in site.pages %}
-            {% if page.permalink == '/' %} {% assign about_title = page.title %} {% endif %}
+          {% for section in site.home_sections %}
+            {% assign active = false %}
+            {% if page.permalink == '/' and section.id == 'about' %}
+              {% assign active = true %}
+            {% elsif page.permalink == '/publications/' and section.id == 'publications' %}
+              {% assign active = true %}
+            {% endif %}
+            <li class="nav-item{% if active %} active{% endif %}">
+              <a class="nav-link" data-section="{{ section.id }}"
+                 href="{% unless page.permalink == '/' %}{{ '/' | relative_url }}{% endunless %}#{{ section.id }}"
+                 {% if active %}aria-current="location"{% endif %}>{{ section.title }}</a>
+            </li>
           {% endfor %}
-
-          <!-- About -->
-          <li class="nav-item {% if page.permalink == '/' %}active{% endif %}">
-            <a class="nav-link" href="{{ '/' | relative_url }}">
-              {{- about_title }}
-              {% if page.permalink == '/' %}
-                <span class="sr-only">(current)</span>
-              {% endif %}
-            </a>
-          </li>
 
           <!-- Other pages -->
           {% assign sorted_pages = site.pages | sort: 'nav_order' %}
